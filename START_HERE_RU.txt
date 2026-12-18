@@ -1,0 +1,26 @@
+NOVA 3.1 — РАЗВЁРТЫВАНИЕ С IPAD ЧЕРЕЗ GITHUB + RENDER
+
+1) На GitHub создай новый PRIVATE repository с именем nova-3-1.
+2) Распакуй архив. Загрузи в корень репозитория файлы:
+   index.html, server.js, package.json, render.yaml, .gitignore, .env.example
+   Не загружай .env или .nova-google-token.enc, если они когда-либо появятся.
+3) На Render выбери New → Blueprint, подключи GitHub, выбери репозиторий nova-3-1.
+   Render прочитает render.yaml. Подтверди создание сервиса и диска.
+4) Дождись статуса Live. Открой адрес вида https://nova-3-1.onrender.com
+5) Скопируй этот адрес. В Google Cloud создай OAuth Client типа Web application.
+   Authorized redirect URI должен быть ТОЧНО:
+   https://ТВОЙ-АДРЕС.onrender.com/api/google/callback
+6) В Render → сервис Nova → Environment заполни:
+   GOOGLE_CLIENT_ID = OAuth Client ID из Google Cloud
+   GOOGLE_CLIENT_SECRET = OAuth Client Secret из Google Cloud
+   GOOGLE_REDIRECT_URI = https://ТВОЙ-АДРЕС.onrender.com/api/google/callback
+   Сохрани изменения и дождись повторного запуска.
+7) В Google Cloud включи Google Drive API и настрой OAuth consent screen.
+   Если приложение в режиме Testing, добавь свой Google-аккаунт в Test users.
+8) Открой Nova на iPad, Настройки → Подключить Google.
+
+Важно:
+- Blueprint использует платный Render Starter и постоянный диск, чтобы зашифрованный токен Google не пропадал при перезапуске.
+- Не отправляй Client Secret, токены или пароли в чат и не добавляй их в GitHub.
+- Доступ Google Drive — только чтение (drive.readonly), но он позволяет приложению читать файлы в твоём Drive. Подключай аккаунт осознанно.
+- Если не хочешь оплачивать Render, остановись перед созданием платного сервиса: бесплатный хостинг без постоянного диска может потерять сохранённое подключение Google после перезапуска.
